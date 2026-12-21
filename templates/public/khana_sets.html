@@ -15,19 +15,10 @@
       </p>
     </div>
 
-    <!-- Category Filters -->
-    <div class="flex flex-wrap justify-center gap-3.5 mb-14">
-      <button onclick="filterMenu('ALL')" class="category-filter active px-6 py-2.5 rounded-full text-sm font-semibold bg-terracotta text-white shadow-sm transition">All Sets</button>
-      <button onclick="filterMenu('VEG')" class="category-filter px-6 py-2.5 rounded-full text-sm font-semibold bg-white border border-tradBeige text-deepBrown hover:bg-terracotta hover:text-white transition">Vegetarian</button>
-      <button onclick="filterMenu('CHICKEN')" class="category-filter px-6 py-2.5 rounded-full text-sm font-semibold bg-white border border-tradBeige text-deepBrown hover:bg-terracotta hover:text-white transition">Local Chicken</button>
-      <button onclick="filterMenu('MUTTON')" class="category-filter px-6 py-2.5 rounded-full text-sm font-semibold bg-white border border-tradBeige text-deepBrown hover:bg-terracotta hover:text-white transition">Himalayan Khasi (Mutton)</button>
-      <button onclick="filterMenu('FISH')" class="category-filter px-6 py-2.5 rounded-full text-sm font-semibold bg-white border border-tradBeige text-deepBrown hover:bg-terracotta hover:text-white transition">Mountain River Fish</button>
-    </div>
-
     <!-- Menu Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-9">
+    <div class="grid grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto gap-9">
       {% for item in khana_sets %}
-      <div class="menu-card card-heritage flex flex-col justify-between group" data-category="{{ item.category }}">
+      <div class="menu-card card-heritage flex flex-col justify-between group transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-2xl" data-category="{{ item.category }}">
         <div>
           <!-- Image with Zoom Effect -->
           <div class="relative h-72 overflow-hidden bg-tradBeige/40">

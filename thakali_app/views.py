@@ -106,11 +106,11 @@ def whats_inside_thali_view(request):
             'icon': '🥘'
         },
         {
-            'name': 'Authentic Local Kukhura Curry',
-            'nepali': 'लोकल कुखुराको झोल',
-            'description': 'Free-range country chicken slow-simmered in rich Himalayan spiced bone broth with cloves, cardamom, ginger, and garlic.',
-            'category': 'Non-Veg Highlight',
-            'icon': '🍗'
+            'name': 'Jimbu-Tempered Mustang Aloo',
+            'nepali': 'मुस्ताङको आलु र जिम्बु',
+            'description': 'Crispy high-altitude Mustang potatoes sautéed in clarified butter with aromatic Himalayan Jimbu, turmeric, and mountain spices.',
+            'category': 'Heritage Side',
+            'icon': '🥔'
         },
         {
             'name': 'Himalayan Mountain Khasi (Mutton)',

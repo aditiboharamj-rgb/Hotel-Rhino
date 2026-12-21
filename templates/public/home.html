@@ -122,9 +122,9 @@
       <p class="text-base sm:text-lg text-darkEspresso/75 leading-relaxed">We exclusively celebrate the timeless Thakali Khana tradition. Every set is prepared fresh to order with uncompromised mountain standards.</p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto gap-8">
       {% for set in featured_sets %}
-      <div class="card-heritage flex flex-col justify-between group">
+      <div class="card-heritage flex flex-col justify-between group transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-2xl">
         <div class="relative h-72 overflow-hidden bg-tradBeige/40">
           {% if set.image %}
             <img src="{{ set.image.url }}" alt="{{ set.name }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">

@@ -43,12 +43,6 @@ class BillAdmin(ModelAdmin):
     list_filter = ('status',)
     search_fields = ('receipt_number', 'table_session__table__table_number')
 
-@admin.register(Payment)
-class PaymentAdmin(ModelAdmin):
-    list_display = ('bill', 'amount', 'payment_method', 'status', 'is_verified', 'created_at')
-    list_filter = ('payment_method', 'status', 'is_verified')
-    search_fields = ('bill__receipt_number', 'transaction_reference')
-
 @admin.register(Customer)
 class CustomerAdmin(ModelAdmin):
     list_display = ('name', 'phone', 'email', 'visit_count', 'total_spent_npr', 'last_visit')
