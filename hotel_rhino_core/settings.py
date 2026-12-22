@@ -67,6 +67,9 @@ WSGI_APPLICATION = 'hotel_rhino_core.wsgi.application'
 DATABASE_URL = os.getenv('DATABASE_URL')
 USE_SQLITE_LOCAL = os.getenv('USE_SQLITE_LOCAL', 'False') == 'True'
 if DATABASE_URL and not USE_SQLITE_LOCAL:
+    # Auto-switch Supabase Session pooler (5432, max 15) to Transaction pooler (6543) on Vercel
+    if os.getenv('VERCEL') and 'pooler.supabase.com:5432' in DATABASE_URL:
+        DATABASE_URL = DATABASE_URL.replace('pooler.supabase.com:5432', 'pooler.supabase.com:6543')
     DATABASES = {
         'default': dj_database_url.config(
             default=DATABASE_URL,
