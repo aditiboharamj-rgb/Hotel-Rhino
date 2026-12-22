@@ -74,6 +74,7 @@ if DATABASE_URL and not USE_SQLITE_LOCAL:
             conn_health_checks=False,
         )
     }
+    DATABASES['default']['DISABLE_SERVER_SIDE_CURSORS'] = True
 else:
     sqlite_path = Path('/tmp/db.sqlite3') if os.getenv('VERCEL') else BASE_DIR / 'db.sqlite3'
     DATABASES = {
