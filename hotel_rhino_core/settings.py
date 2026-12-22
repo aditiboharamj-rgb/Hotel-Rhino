@@ -6,8 +6,8 @@ import dj_database_url
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Load environment variables from .env
-load_dotenv(BASE_DIR / '.env', override=True)
+# Load environment variables from .env (do not override platform env vars)
+load_dotenv(BASE_DIR / '.env', override=False)
 
 SECRET_KEY = os.getenv('SECRET_KEY', 'default-django-insecure-secret-key-hotel-rhino')
 DEBUG = os.getenv('DEBUG', 'True') == 'True'
