@@ -63,9 +63,10 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'hotel_rhino_core.wsgi.application'
 
-# Database configuration: SQLite for local dev/testing; auto-detect PostgreSQL via DATABASE_URL in production
+# Database configuration: auto-detect PostgreSQL via DATABASE_URL; fallback to SQLite (/tmp on Vercel, local file otherwise)
 DATABASE_URL = os.getenv('DATABASE_URL')
-if DATABASE_URL and not os.getenv('USE_SQLITE_LOCAL', 'False') == 'True':
+USE_SQLITE_LOCAL = os.getenv('USE_SQLITE_LOCAL', 'False') == 'True'
+if DATABASE_URL and not USE_SQLITE_LOCAL:
     DATABASES = {
         'default': dj_database_url.config(
             default=DATABASE_URL,
@@ -74,10 +75,11 @@ if DATABASE_URL and not os.getenv('USE_SQLITE_LOCAL', 'False') == 'True':
         )
     }
 else:
+    sqlite_path = Path('/tmp/db.sqlite3') if os.getenv('VERCEL') else BASE_DIR / 'db.sqlite3'
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': BASE_DIR / 'db.sqlite3',
+            'NAME': sqlite_path,
         }
     }
 
