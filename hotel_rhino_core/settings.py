@@ -12,7 +12,7 @@ load_dotenv(BASE_DIR / '.env', override=False)
 SECRET_KEY = os.getenv('SECRET_KEY', 'default-django-insecure-secret-key-hotel-rhino')
 DEBUG = os.getenv('DEBUG', 'True') == 'True'
 
-ALLOWED_HOSTS = [host.strip() for host in os.getenv('ALLOWED_HOSTS', 'localhost,127.0.0.1,.vercel.app').split(',') if host.strip()]
+ALLOWED_HOSTS = [host.strip() for host in os.getenv('ALLOWED_HOSTS', 'localhost,127.0.0.1,.vercel.app,hotelraino.com.np,.hotelraino.com.np').split(',') if host.strip()]
 
 # Application definition
 INSTALLED_APPS = [
